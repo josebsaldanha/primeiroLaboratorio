@@ -2,9 +2,11 @@
 require "funcoes.php";
 // Ler os dados do banco de dados 
 $contactos = listarContactos();
-/*echo "<pre>";
-print_r($contactos);
-echo "</pre>";*/
+
+if (isset($_GET["q"])) {
+  $ValorParaConsulta = $_GET["q"];
+  $contactos = pesquisarContactos($ValorParaConsulta);
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-pt">
@@ -47,12 +49,12 @@ echo "</pre>";*/
       </div>
     </header>
 
-    <form class="toolbar">
+    <form class="toolbar" >
       <div class="search-wrap">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input class="search-input" type="text" placeholder="Pesquisar contactos…" value="">
+        <input name="q" class="search-input" type="text" placeholder="Pesquisar contactos…" value="">
       </div>
       <button class="search-btn" type="submit">Pesquisar</button>
       <div class="spacer"></div>
@@ -65,7 +67,7 @@ echo "</pre>";*/
         NOVO CONTACTO
       </a>
     </form>
-
+  
     <!-- TABLE: Tabela Principal -->
     <div class="table-wrap">
       <table>
@@ -101,7 +103,7 @@ echo "</pre>";*/
                 <div class="name-av">
                   <!-- Foto de perfil via UI Avatars (serviço gratuito) -->
                   <img
-                    src="https://ui-avatars.com/api/?name=Jorge+Tamba&background=111110&color=C8F135&size=72&font-size=0.38&bold=true"
+                    src="uploads/<?= $contacto["foto"]?>"
                     alt="Jorge Tamba"
                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
                   >
@@ -113,7 +115,7 @@ echo "</pre>";*/
             <td><?= $contacto["apelido"] ?></td>
             <td><?= $contacto["cargo"] ?></td>
             <td><?= $contacto["empresa"] ?></td>
-            <td>cidade</td>
+            <td><?= $contacto["cidade"] ?></td>
             <td><?= $contacto["telefone"] ?></td>
             <td><?= $contacto["email"] ?></td>
             <td><span class="cat-badge cat-personal"><?= $contacto["categoria"] ?></span></td>
@@ -124,7 +126,7 @@ echo "</pre>";*/
                   <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                 </a> -->
                 <!-- PHP: href="eliminar.php?id=<?= $c['id'] ?>" ou #modal-delete -->
-                <a class="icon-btn del" href="#modal-delete" title="Eliminar">
+                <a class="icon-btn del" href="eliminar-contacto.php?id=<?= $contacto["id"]?>" title="Eliminar">
                   <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
                 </a>
               </div>
@@ -158,7 +160,7 @@ echo "</pre>";*/
           <!-- Fecha voltando ao URL sem âncora -->
           <a class="modal-close" href="#">✕</a>
         </div>
-
+<!--/*/ ############## formulário principal ################-->
         <form action="adiciona-contacto.php" method="post" enctype="multipart/form-data">
 
           <!-- ZONA DE UPLOAD DE FOTO -->
@@ -216,7 +218,7 @@ echo "</pre>";*/
           <a class="modal-close" href="#">✕</a>
         </div>
        
-        <form >
+        <form action ="eliminar-contacto.php" method ="">
           
           <input type="hidden" value="">
           <div class="del-body">

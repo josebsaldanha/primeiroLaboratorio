@@ -69,6 +69,21 @@ function listarContactos(): array {
         }
     return $arrayContactosAssociativo;
 }
+// Fazer pesquisa
+function pesquisarContactos(string $valor): array {
+// 1. Buscar todos
 
+$RegistosExistentes = listarContactos();
+// 2. Filtrar por telefone,email,nome
+$registosFiltrados = [];
+foreach ($RegistosExistentes as $registo) {
+    if ($registo["nome"] == $valor || $registo["telefone"] == $valor || $registo["email"] == $valor) {
+        $registosFiltrados[] = $registo;
+    }
+}
+
+
+return $registosFiltrados;
+}
 
 ?>

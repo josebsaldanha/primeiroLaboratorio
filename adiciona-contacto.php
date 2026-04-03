@@ -30,4 +30,9 @@ $cidade,
 $caminhoimagem
 );
 }
+// Redirecionar o usuario na Página Inicial
+header("Location: /Laboratorio");
+
+// #### Eliminar contacto ####
+POST /eliminar-contacto.php
 ?>
